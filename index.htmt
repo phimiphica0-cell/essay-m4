@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ຫັດແຕ່ງຊັ້ນ ມ.4</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --soft-blue: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans Lao", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 48px;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .sample-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .sample-btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: var(--soft-blue);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sample-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .sample-preview {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      white-space: pre-line;
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 220px;
+      resize: vertical;
+      line-height: 1.75;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .actions button {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:active {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .status {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--success);
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .tips ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tips li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ບົດຫັດແຕ່ງ ຊັ້ນ ມ.4</h1>
+      <p>ເບິ່ງບົດຕົວຢ່າງ, ເຝິກຂຽນຫັດແຕ່ງ ແລະ ບັນທຶກໄວ້ໃນເຄື່ອງ</p>
+    </header>
+
+    <section class="card" aria-label="ບົດຫັດແຕ່ງຕົວຢ່າງ">
+      <h2>ບົດຫັດແຕ່ງຕົວຢ່າງ (ກົດເລືອກເບິ່ງ)</h2>
+      <div class="sample-buttons" id="sampleButtons"></div>
+      <div class="sample-preview" id="samplePreview"></div>
+      <button class="btn-secondary" id="loadSampleBtn" type="button">
+        ໂຫຼດຕົວຢ່າງນີ້ໄປແກ້ໄຂໃນຊ່ອງຂຽນ
+      </button>
+    </section>
+
+    <main class="card">
+      <h2>ຊ່ອງເຝິກຂຽນບົດຫັດແຕ່ງ</h2>
+
+      <label for="topicSelect">ເລືອກຫົວຂໍ້</label>
+      <select id="topicSelect">
+        <option value="">-- ເລືອກຫົວຂໍ້ --</option>
+        <option value="ພັນລະນາໂຮງຮຽນຂອງຂ້ອຍ">ພັນລະນາໂຮງຮຽນຂອງຂ້ອຍ</option>
+        <option value="ພັນລະນາບຸກຄົນທີ່ຂ້ອຍຮັກແພງ">ພັນລະນາບຸກຄົນທີ່ຂ້ອຍຮັກແພງ</option>
+        <option value="ຄວາມສຳຄັນຂອງການຮັກສາສິ່ງແວດລ້ອມ">ຄວາມສຳຄັນຂອງການຮັກສາສິ່ງແວດລ້ອມ</option>
+        <option value="ການໃຊ້ເວລາຫວ່າງໃຫ້ເປັນປະໂຫຍດ">ການໃຊ້ເວລາຫວ່າງໃຫ້ເປັນປະໂຫຍດ</option>
+      </select>
+
+      <label for="titleInput">ຫົວບົດ</label>
+      <input id="titleInput" type="text" placeholder="ພິມຫົວບົດຫັດແຕ່ງ..." />
+
+      <label for="essayInput">ເນື້ອໃນບົດຫັດແຕ່ງ</label>
+      <textarea id="essayInput" placeholder="ເລີ່ມຂຽນ ເປີດຫົວເລື່ອງ, ເດີນເລື່ອງ ແລະ ສະຫຼຸບເລື່ອງ ທີ່ນີ້..."></textarea>
+
+      <div class="meta">
+        <span id="charCount">ຕົວອັກສອນ: 0</span>
+        <span id="wordCount">ຄຳ/ວັກ: 0</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="saveBtn" type="button">ບັນທຶກ</button>
+        <button class="btn-secondary" id="copyBtn" type="button">ກັອບປີ້</button>
+        <button class="btn-danger" id="clearBtn" type="button">ລ້າງ</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+    </main>
+
+    <section class="card tips">
+      <h2>ໂຄງສ້າງບົດຫັດແຕ່ງພື້ນຖານ</h2>
+      <ul>
+        <li><strong>ເປີດຫົວເລື່ອງ:</strong> ແນະນຳຫົວຂໍ້ ແລະ ຄວາມປະທັບໃຈເບື້ອງຕົ້ນ.</li>
+        <li><strong>ເດີນເລື່ອງ:</strong> ອະທິບາຍລາຍລະອຽດ, ຍົກຕົວຢ່າງ ຫຼື ເຫດຜົນປະກອບ.</li>
+        <li><strong>ສະຫຼຸບເລື່ອງ:</strong> ສະຫຼຸບຄວາມຮູ້ສຶກ, ຄຸນຄ່າ ຫຼື ຂໍ້ຄິດທີ່ໄດ້ຮັບ.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const samples = {
+      "ພັນລະນາໂຮງຮຽນຂອງຂ້ອຍ": `ໂຮງຮຽນຂອງຂ້ອຍເປັນສະຖານທີ່ທີ່ສວຍງາມ, ສະອາດ ແລະ ເຕັມໄປດ້ວຍຄວາມອົບອຸ່ນ. ເມື່ອຍ່າງຜ່ານປະຕູໃຫຍ່ເຂົ້າມາ ຈະເຫັນແຖວຕົ້ນໄມ້ສີຂຽວສົດຊື່ນທີ່ໃຫ້ຮົ່ມເງົາຕະຫຼອດທາງຍ່າງ.
+
+ອາຄານຮຽນຖືກຈັດເປັນລະບຽບ, ແຕ່ລະຫ້ອງມີແສງສະຫວ່າງພຽງພໍ ແລະ ຫ້ອງສະໝຸດກໍມີປຶ້ມຫຼາກຫຼາຍໃຫ້ນັກຮຽນຄົ້ນຄວ້າ. ຄູ-ອາຈານທຸກທ່ານສອນດ້ວຍຄວາມເອົາໃຈໃສ່ ແລະ ໝູ່ເພື່ອນກໍຊ່ວຍເຫຼືອກັນສະເໝີ.
+
+ໂຮງຮຽນບໍ່ພຽງແຕ່ເປັນບ່ອນໃຫ້ຄວາມຮູ້ທາງວິຊາການ ແຕ່ຍັງເປັນບ່ອນສ້າງນິໄສ, ມິດຕະພາບ ແລະ ຄວາມຊົງຈຳທີ່ດີທີ່ຂ້ອຍຈະຈື່ໄປຕະຫຼອດ.`,
+
+      "ພັນລະນາບຸກຄົນທີ່ຂ້ອຍຮັກແພງ": `ບຸກຄົນທີ່ຂ້ອຍຮັກແພງ ແລະ ເຄົາລົບທີ່ສຸດແມ່ນແມ່ຂອງຂ້ອຍ. ແມ່ເປັນຄົນເຮັດວຽກໜັກ, ມີຄວາມອົດທົນ ແລະ ມັກໃຊ້ຄຳເວົ້າທີ່ອ່ອນໂຍນເພື່ອໃຫ້ກຳລັງໃຈຄອບຄົວ.
+
+ໃນທຸກໆເຊົ້າກ່ອນໄປໂຮງຮຽນ ແມ່ຈະກຽມອາຫານໃຫ້ພ້ອມ ແລະ ຄອຍຖາມເຖິງການຮຽນຂອງຂ້ອຍ. ເວລາຂ້ອຍທໍ້ໃຈ ແມ່ຈະຊ່ວຍແນະນຳທາງອອກຢ່າງໃຈເຢັນ.
+
+ຄວາມຮັກ ແລະ ການເສຍສະລະຂອງແມ່ເຮັດໃຫ້ຂ້ອຍຢາກຕັ້ງໃຈຮຽນໃຫ້ດີ ເພື່ອຕອບແທນບຸນຄຸນໃນອະນາຄົດ.`,
+
+      "ຄວາມສຳຄັນຂອງການຮັກສາສິ່ງແວດລ້ອມ": `ສິ່ງແວດລ້ອມທີ່ດີແມ່ນພື້ນຖານຂອງຊີວິດມະນຸດ. ຖ້ານ້ຳ, ອາກາດ ແລະ ປ່າໄມ້ຖືກທຳລາຍ ການດຳລົງຊີວິດຂອງທຸກຄົນກໍຈະໄດ້ຮັບຜົນກະທົບໂດຍກົງ.
+
+ການຮັກສາສິ່ງແວດລ້ອມເລີ່ມໄດ້ຈາກສິ່ງໃກ້ຕົວ ເຊັ່ນ: ການແຍກຂີ້ເຫຍື້ອ, ຫຼຸດການໃຊ້ຖุงຢາງທີ່ບໍ່ຈຳເປັນ, ປູກຕົ້ນໄມ້ ແລະ ປະຢັດໄຟຟ້າ.
+
+ເມື່ອທຸກຄົນຮ່ວມມືກັນ ບ້ານເມືອງຈະໜ້າຢູ່ຂຶ້ນ ແລະ ຄົນຮຸ່ນຕໍ່ໄປກໍຈະມີຊັບພະຍາກອນໃຊ້ຢ່າງຍືນຍົງ.`,
+
+      "ການໃຊ້ເວລາຫວ່າງໃຫ້ເປັນປະໂຫຍດ": `ເວລາຫວ່າງຫຼັງເລີກຮຽນ ຫຼື ວັນພັກ ຖ້າໃຊ້ຢ່າງມີເປົ້າໝາຍຈະຊ່ວຍພັດທະນາຕົນເອງໄດ້ຫຼາຍ. ແທນທີ່ຈະເລື່ອນໜ້າຈໍດົນເກີນໄປ ຄວນແບ່ງເວລາໃຫ້ສົມດຸນ.
+
+ເຮົາສາມາດອ່ານປຶ້ມ, ເຝິກພາສາ, ອອກກຳລັງກາຍ ຫຼື ຊ່ວຍວຽກບ້ານພໍ່ແມ່ ເພື່ອເພີ່ມທັກສະ ແລະ ສຸຂະພາບທີ່ແຂງແຮງ.
+
+ການໃຊ້ເວລາຫວ່າງຢ່າງຄຸ້ມຄ່າຊ່ວຍໃຫ້ເຮົາກຽມພ້ອມສຳລັບການຮຽນ ແລະ ເປົ້າໝາຍໃນອະນາຄົດ.`
+    };
+
+    const sampleKeys = Object.keys(samples);
+    const sampleButtons = document.getElementById("sampleButtons");
+    const samplePreview = document.getElementById("samplePreview");
+    const loadSampleBtn = document.getElementById("loadSampleBtn");
+    const topicSelect = document.getElementById("topicSelect");
+    const titleInput = document.getElementById("titleInput");
+    const essayInput = document.getElementById("essayInput");
+    const charCount = document.getElementById("charCount");
+    const wordCount = document.getElementById("wordCount");
+    const saveBtn = document.getElementById("saveBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    let activeSample = sampleKeys[0];
+
+    function renderSampleButtons() {
+      sampleButtons.innerHTML = "";
+      sampleKeys.forEach((key) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sample-btn" + (key === activeSample ? " active" : "");
+        btn.textContent = key;
+        btn.addEventListener("click", () => {
+          activeSample = key;
+          samplePreview.textContent = samples[key];
+          renderSampleButtons();
+        });
+        sampleButtons.appendChild(btn);
+      });
+      samplePreview.textContent = samples[activeSample];
+    }
+
+    function updateCounts() {
+      const text = essayInput.value;
+      charCount.textContent = "ຕົວອັກສອນ: " + text.length;
+      const parts = text.trim() ? text.trim().split(/\s+/).length : 0;
+      wordCount.textContent = "ຄຳ/ວັກ: " + parts;
+    }
+
+    function showStatus(msg) {
+      statusMsg.textContent = msg;
+      setTimeout(() => {
+        statusMsg.textContent = "";
+      }, 2500);
+    }
+
+    renderSampleButtons();
+
+    loadSampleBtn.addEventListener("click", () => {
+      titleInput.value = activeSample;
+      topicSelect.value = samples[activeSample] ? activeSample : "";
+      essayInput.value = samples[activeSample];
+      updateCounts();
+      essayInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      showStatus("ໂຫຼດບົດຕົວຢ່າງເຂົ້າຊ່ອງຂຽນແລ້ວ");
+    });
+
+    const savedTitle = localStorage.getItem("essay_m4_title");
+    const savedBody = localStorage.getItem("essay_m4_body");
+    if (savedTitle) titleInput.value = savedTitle;
+    if (savedBody) essayInput.value = savedBody;
+    updateCounts();
+
+    topicSelect.addEventListener("change", () => {
+      if (topicSelect.value) {
+        titleInput.value = topicSelect.value;
+      }
+    });
+
+    essayInput.addEventListener("input", updateCounts);
+
+    saveBtn.addEventListener("click", () => {
+      localStorage.setItem("essay_m4_title", titleInput.value);
+      localStorage.setItem("essay_m4_body", essayInput.value);
+      showStatus("ບັນທຶກບົດຫັດແຕ່ງແລ້ວ!");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const fullText = (titleInput.value ? titleInput.value + "\n\n" : "") + essayInput.value;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showStatus("ກັອບປີ້ຂໍ້ຄວາມແລ້ວ!");
+      } catch {
+        essayInput.select();
+        document.execCommand("copy");
+        showStatus("ກັອບປີ້ຂໍ້ຄວາມແລ້ວ!");
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      if (confirm("ຕ້ອງການລ້າງຂໍ້ຄວາມທັງໝົດບໍ່?")) {
+        titleInput.value = "";
+        essayInput.value = "";
+        topicSelect.value = "";
+        localStorage.removeItem("essay_m4_title");
+        localStorage.removeItem("essay_m4_body");
+        updateCounts();
+        showStatus("ລ້າງຂໍ້ມູນແລ້ວ");
+      }
+    });
+  </script>
+</body>
+</html>
